@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elamathi Organic Juice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #176b36;
+    --green-dark: #124d2b;
+    --orange: #ff8c24;
+    --lime: #b7d957;
+    --lime-soft: #ebf3e7;
+    --cream: #fffbef;
+    --border: #dce5d9;
+    --text: #242c24;
+    --muted: #586157;
+    --price: #944b00;
+    --mint: #c4ffcb;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--cream); line-height: 1.5; }
+  h1, h2, h3, .poppins { font-family: 'Poppins', sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  section { position: relative; }
+
+  /* Placeholder for product photos (replace with real images) */
+  .photo {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #fdf1d6 0%, #f6dfb0 45%, #d9ecc3 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: #8a7a55; font-size: 13px; font-family: 'Inter', sans-serif;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 24px; border-radius: 9999px; border: none; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px;
+    transition: opacity .2s, transform .2s;
+  }
+  .btn:hover { opacity: .92; transform: translateY(-1px); }
+  .btn-orange { background: var(--orange); color: var(--text); }
+  .btn-green { background: var(--green); color: var(--white); }
+  .btn-sm { padding: 12px 20px; font-size: 14px; }
+
+  /* Header */
+  .header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo { width: 40px; height: 40px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; color: var(--lime); font-size: 20px; }
+  .brand-name { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px; line-height: 20px; }
+  .brand-sub { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; color: var(--green); letter-spacing: .25px; line-height: 15px; }
+  .nav { display: flex; gap: 28px; }
+  .nav a { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; color: var(--text); padding-bottom: 4px; }
+  .nav a.active { color: var(--green); border-bottom: 2px solid var(--green); }
+  .actions { display: flex; gap: 12px; align-items: center; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--cream); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; position: relative; font-size: 16px; cursor: pointer;
+  }
+  .badge {
+    position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+    border-radius: 9999px; background: var(--orange); color: var(--text);
+    font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .order-now { background: var(--green); color: var(--white); padding: 10px 20px; border-radius: 9999px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; }
+
+  /* Hero */
+  .hero { padding: 64px 32px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center; max-width: 1280px; margin: 0 auto; }
+  .hero-text { grid-column: span 6; display: flex; flex-direction: column; gap: 24px; }
+  .hero-media { grid-column: 7 / span 6; height: 440px; border-radius: 28px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a; }
+  .pill { display: inline-block; background: var(--lime); color: #161f00; padding: 6px 14px; border-radius: 9999px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: .25px; width: max-content; }
+  .hero h1 { font-weight: 800; font-size: 48px; line-height: 56px; letter-spacing: -.5px; }
+  .hero p { color: var(--muted); font-size: 16px; line-height: 24px; max-width: 580px; }
+  .hero-buttons { display: flex; flex-wrap: wrap; gap: 16px; }
+  .trust { display: flex; gap: 12px; border-top: 1px solid var(--border); padding-top: 17px; }
+  .trust div { flex: 1; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: .25px; display: flex; align-items: center; gap: 8px; }
+
+  /* Section heading */
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+  .sec-head h2 { font-weight: 700; font-size: 36px; line-height: 44px; letter-spacing: -.25px; }
+  .sec-head p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .link-green { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; color: var(--green); }
+
+  /* Categories */
+  .cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+    box-shadow: 0 1px 1px #0000000d; padding: 17px;
+  }
+  .cat-card { display: flex; flex-direction: column; gap: 12px; }
+  .cat-img { height: 112px; border-radius: 16px; overflow: hidden; }
+  .cat-card h3 { font-weight: 600; font-size: 16px; line-height: 22px; }
+  .cat-card p { font-weight: 500; font-size: 12px; color: var(--muted); letter-spacing: .25px; line-height: 16px; }
+  .cat-card .explore { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; color: var(--green); letter-spacing: .25px; }
+
+  /* Best sellers */
+  .products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .product { display: flex; flex-direction: column; gap: 12px; padding: 17px; }
+  .product-img { height: 176px; border-radius: 16px; overflow: hidden; position: relative; background: var(--cream); }
+  .size-tag { position: absolute; left: 8px; top: 8px; background: var(--lime); color: #161f00; padding: 2px 10px; border-radius: 9999px; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .25px; }
+  .product-head { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 8px; gap: 8px; }
+  .product-head h3 { font-weight: 600; font-size: 16px; line-height: 22px; }
+  .price { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px; color: var(--price); }
+  .product p.desc { font-weight: 500; font-size: 12px; color: var(--muted); letter-spacing: .25px; line-height: 16px; }
+  .product-foot { border-top: 1px solid var(--border); padding-top: 9px; display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .qty { display: flex; align-items: center; justify-content: space-between; background: var(--cream); border: 1px solid var(--border); border-radius: 9999px; padding: 5px 9px; }
+  .qty button { width: 28px; height: 28px; border-radius: 50%; border: none; background: transparent; cursor: pointer; font-size: 16px; font-family: 'Poppins', sans-serif; color: var(--text); }
+  .qty span { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; }
+  .add-btn { background: var(--green); color: var(--white); border: none; border-radius: 9999px; padding: 8px 12px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; cursor: pointer; width: 100%; }
+
+  /* About */
+  .about { background: var(--white); border: 1px solid var(--border); border-radius: 28px; padding: 41px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; box-shadow: 0 1px 1px #0000000d; }
+  .about-media { grid-column: span 6; height: 288px; border-radius: 20px; overflow: hidden; }
+  .about-text { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 20px; }
+  .about-text h2 { font-weight: 700; font-size: 36px; line-height: 44px; letter-spacing: -.25px; }
+  .about-text p { color: var(--muted); font-size: 16px; line-height: 24px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+  .chip { background: var(--lime-soft); border-radius: 9999px; padding: 6px 14px; display: flex; align-items: center; gap: 6px; font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: .25px; }
+
+  /* Promo banner */
+  .promo { background: var(--green-dark); border-radius: 28px; padding: 40px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a; }
+  .promo-text { grid-column: span 7; display: flex; flex-direction: column; gap: 16px; }
+  .promo-text h2 { color: var(--white); font-weight: 700; font-size: 36px; line-height: 44px; letter-spacing: -.25px; }
+  .combo-row { display: flex; gap: 12px; padding-top: 8px; }
+  .combo { flex: 1; background: var(--green); border: 1px solid #b7d9574d; border-radius: 16px; padding: 17px; display: flex; flex-direction: column; gap: 4px; }
+  .combo small { color: var(--mint); font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: .25px; }
+  .combo strong { color: var(--white); font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; }
+  .promo-media { grid-column: 8 / span 5; height: 288px; border-radius: 20px; overflow: hidden; }
+
+  /* Payment / Free audit section */
+  .audit { background: var(--white); border: 2px solid var(--green); border-radius: 28px; padding: 40px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+  .audit-text { grid-column: span 6; display: flex; flex-direction: column; gap: 16px; }
+  .audit-text h2 { font-weight: 700; font-size: 36px; line-height: 44px; letter-spacing: -.25px; }
+  .audit-text p { color: var(--muted); font-size: 16px; line-height: 24px; }
+  .price-tag { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 40px; color: var(--price); }
+  .audit-form { grid-column: 7 / span 6; background: var(--cream); border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .audit-form h3 { font-weight: 600; font-size: 18px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; }
+  .field input {
+    font-family: 'Inter', sans-serif; font-size: 15px; padding: 12px 16px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--white); outline: none;
+  }
+  .field input:focus { border-color: var(--green); }
+  .field input.invalid { border-color: #c0392b; }
+  .field-error { color: #9b2a1a; font-size: 12px; min-height: 0; display: none; }
+  .field-error.show { display: block; }
+  .form-msg { font-size: 14px; padding: 12px 16px; border-radius: 12px; display: none; }
+  .form-msg.ok { display: block; background: var(--lime-soft); color: var(--green); }
+  .form-msg.err { display: block; background: #fde7e4; color: #9b2a1a; }
+  .pay-link { display: none; text-align: center; }
+  .pay-link.show { display: inline-flex; }
+
+  /* Reviews */
+  .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .review { padding: 25px; display: flex; flex-direction: column; gap: 16px; }
+  .stars { color: var(--orange); letter-spacing: 3px; font-size: 16px; }
+  .review blockquote { font-size: 14px; line-height: 21px; }
+  .review-foot { border-top: 1px solid var(--border); padding-top: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .review-foot strong { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px; }
+  .review-foot span { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px; color: var(--muted); }
+
+  /* FAQ */
+  .faq { display: flex; flex-direction: column; gap: 12px; max-width: 896px; margin: 0 auto; }
+  .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 17px 25px; box-shadow: 0 1px 1px #0000000d; }
+  .faq-q { width: 100%; background: none; border: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px; color: var(--text); text-align: left; }
+  .faq-q .arrow { transition: transform .2s; color: var(--green); }
+  .faq-item.open .arrow { transform: rotate(180deg); }
+  .faq-a { display: none; padding-top: 13px; margin-top: 13px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; line-height: 21px; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* Footer */
+  footer { background: var(--green-dark); color: var(--mint); margin-top: 48px; }
+  .footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 48px 32px; max-width: 1280px; margin: 0 auto; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .footer-logo { width: 36px; height: 36px; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; color: var(--green-dark); }
+  .footer-brand span { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 18px; color: var(--white); }
+  footer h4 { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px; color: var(--white); margin-bottom: 12px; }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  footer ul a { color: var(--mint); }
+  footer u { text-decoration: underline; }
+  .footer-bottom { border-top: 1px solid var(--green); max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 12px; font-weight: 500; letter-spacing: .25px; }
+  .footer-bottom nav { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nav { display: none; }
+  }
+  @media (max-width: 768px) {
+    .container, .header-inner, .hero { padding-left: 16px; padding-right: 16px; }
+    .hero { grid-template-columns: 1fr; padding-top: 32px; padding-bottom: 32px; gap: 32px; }
+    .hero-text, .hero-media { grid-column: auto; }
+    .hero-media { height: 280px; }
+    .hero h1 { font-size: 36px; line-height: 44px; }
+    .sec-head h2, .about-text h2, .audit-text h2, .promo-text h2 { font-size: 28px; line-height: 36px; }
+    .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about, .promo, .audit { grid-template-columns: 1fr; padding: 24px; }
+    .about-media, .about-text, .promo-text, .promo-media, .audit-text, .audit-form { grid-column: auto; }
+    .about-media, .promo-media { height: 220px; }
+    .combo-row { flex-direction: column; }
+    .reviews { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trust { flex-direction: column; }
+  }
+  @media (max-width: 480px) {
+    .products { grid-template-columns: 1fr; }
+    .cats { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .header-inner .order-now { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="brand">
+      <div class="brand-logo">&#127807;</div>
+      <div>
+        <div class="brand-name">Elamathi</div>
+        <div class="brand-sub">Organic Juice</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#" class="active">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About Us</a>
+      <a href="#offers">Offers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" aria-label="Search juices">&#128269;</button>
+      <button class="icon-btn" aria-label="Shopping cart">&#128722;<span class="badge" id="cartCount">3</span></button>
+      <button class="icon-btn" aria-label="Account">&#128100;</button>
+      <a href="#menu" class="order-now">Order Now</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="pill">FRESH &bull; HOMEMADE &bull; NATURAL</span>
+    <h1>Fresh Fruits.<br>Fresh Juices.<br>Fresh Happiness.</h1>
+    <p>Discover the refreshing taste of homemade goodness. From classic fruit juices to delicious milkshakes, every bottle brings you a little moment of freshness.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-orange">Explore Our Menu</a>
+      <a href="#menu" class="btn btn-green">Order Now &rarr;</a>
+    </div>
+    <div class="trust">
+      <div>&#10003; Homemade Freshness</div>
+      <div>&#9733; Freshly Prepared</div>
+      <div>&#9826; 300 ml Bottles</div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <div class="photo">Hero image: juice bottles with oranges, mangoes, pomegranates, pineapple and mint</div>
+  </div>
+</section>
+
+<!-- ============ FEATURED CATEGORIES ============ -->
+<section class="container" id="menu" style="padding-top: 48px;">
+  <div class="sec-head">
+    <div>
+      <h2>Find Your Favourite Freshness</h2>
+      <p>Handcrafted in small batches across six refreshing categories.</p>
+    </div>
+    <a href="#menu" class="link-green">View Full Menu &rarr;</a>
+  </div>
+  <div class="cats">
+    <a href="#" class="card cat-card">
+      <div class="cat-img photo">Classic Juices</div>
+      <h3>Classic Juices</h3>
+      <p>Pure orchard favourites pressed daily.</p>
+      <span class="explore">Explore &rarr;</span>
+    </a>
+    <a href="#" class="card cat-card">
+      <div class="cat-img photo">Healthy Juices</div>
+      <h3>Healthy Juices</h3>
+      <p>Nutrient-rich greens and detox blends.</p>
+      <span class="explore">Explore &rarr;</span>
+    </a>
+    <a href="#" class="card cat-card">
+      <div class="cat-img photo">Special Juices</div>
+      <h3>Special Juices</h3>
+      <p>Signature fruit blends and seasonal picks.</p>
+      <span class="explore">Explore &rarr;</span>
+    </a>
+    <a href="#" class="card cat-card">
+      <div class="cat-img photo">Milkshakes</div>
+      <h3>Milkshakes</h3>
+      <p>Creamy homemade badam and chocolate.</p>
+      <span class="explore">Explore &rarr;</span>
+    </a>
+    <a href="#" class="card cat-card">
+      <div class="cat-img photo">Juice Combos</div>
+      <h3>Juice Combos</h3>
+      <p>Value packs for family and friends.</p>
+      <span class="explore">Explore &rarr;</span>
+    </a>
+    <a href="#" class="card cat-card">
+      <div class="cat-img photo">Weekly Juice Plans</div>
+      <h3>Weekly Juice Plans</h3>
+      <p>Daily morning freshness at your door.</p>
+      <span class="explore">Explore &rarr;</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ BEST SELLERS ============ -->
+<section class="container" style="padding-top: 48px;">
+  <div class="sec-head">
+    <div>
+      <h2>Fresh Picks, Loved by Everyone</h2>
+      <p>Our most-ordered 300 ml bottles, freshly prepared to order.</p>
+    </div>
+    <a href="#menu" class="link-green">Browse All Juices &rarr;</a>
+  </div>
+  <div class="products">
+    <div class="card product">
+      <div class="product-img"><div class="photo">Orange Juice</div><span class="size-tag">300 ml</span></div>
+      <div class="product-head"><h3>Orange Juice</h3><span class="price">&#8377;65</span></div>
+      <p class="desc">Freshly squeezed sweet Nagpur oranges.</p>
+      <div class="product-foot">
+        <div class="qty"><button onclick="changeQty(this,-1)">&minus;</button><span>1</span><button onclick="changeQty(this,1)">+</button></div>
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card product">
+      <div class="product-img"><div class="photo">Watermelon Juice</div><span class="size-tag">300 ml</span></div>
+      <div class="product-head"><h3>Watermelon Juice</h3><span class="price">&#8377;55</span></div>
+      <p class="desc">Chilled hydrating ruby watermelon.</p>
+      <div class="product-foot">
+        <div class="qty"><button onclick="changeQty(this,-1)">&minus;</button><span>1</span><button onclick="changeQty(this,1)">+</button></div>
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card product">
+      <div class="product-img"><div class="photo">Mango Juice</div><span class="size-tag">300 ml</span></div>
+      <div class="product-head"><h3>Mango Juice</h3><span class="price">&#8377;75</span></div>
+      <p class="desc">Rich, velvety ripe mango nectar.</p>
+      <div class="product-foot">
+        <div class="qty"><button onclick="changeQty(this,-1)">&minus;</button><span>1</span><button onclick="changeQty(this,1)">+</button></div>
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card product">
+      <div class="product-img"><div class="photo">Pomegranate Juice</div><span class="size-tag">300 ml</span></div>
+      <div class="product-head"><h3>Pomegranate Juice</h3><span class="price">&#8377;85</span></div>
+      <p class="desc">Antioxidant-rich pressed ruby arils.</p>
+      <div class="product-foot">
+        <div class="qty"><button onclick="changeQty(this,-1)">&minus;</button><span>1</span><button onclick="changeQty(this,1)">+</button></div>
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card product">
+      <div class="product-img"><div class="photo">Cucumber Mint Detox</div><span class="size-tag">300 ml</span></div>
+      <div class="product-head"><h3>Cucumber Mint Detox</h3><span class="price">&#8377;70</span></div>
+      <p class="desc">Crisp cucumber, garden mint &amp; lime.</p>
+      <div class="product-foot">
+        <div class="qty"><button onclick="changeQty(this,-1)">&minus;</button><span>1</span><button onclick="changeQty(this,1)">+</button></div>
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card product">
+      <div class="product-img"><div class="photo">Pineapple Juice</div><span class="size-tag">300 ml</span></div>
+      <div class="product-head"><h3>Pineapple Juice</h3><span class="price">&#8377;60</span></div>
+      <p class="desc">Tangy golden tropical pineapple.</p>
+      <div class="product-foot">
+        <div class="qty"><button onclick="changeQty(this,-1)">&minus;</button><span>1</span><button onclick="changeQty(this,1)">+</button></div>
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card product">
+      <div class="product-img"><div class="photo">Badam Milkshake</div><span class="size-tag">300 ml</span></div>
+      <div class="product-head"><h3>Badam Milkshake</h3><span class="price">&#8377;80</span></div>
+      <p class="desc">Creamy saffron &amp; roasted almond shake.</p>
+      <div class="product-foot">
+        <div class="qty"><button onclick="changeQty(this,-1)">&minus;</button><span>1</span><button onclick="changeQty(this,1)">+</button></div>
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+    <div class="card product">
+      <div class="product-img"><div class="photo">Chocolate Milkshake</div><span class="size-tag">300 ml</span></div>
+      <div class="product-head"><h3>Chocolate Milkshake</h3><span class="price">&#8377;80</span></div>
+      <p class="desc">Smooth homemade cocoa indulgence.</p>
+      <div class="product-foot">
+        <div class="qty"><button onclick="changeQty(this,-1)">&minus;</button><span>1</span><button onclick="changeQty(this,1)">+</button></div>
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="container" id="about" style="padding-top: 48px;">
+  <div class="about">
+    <div class="about-media photo">Assorted homemade juice bottles with ripe tropical fruits</div>
+    <div class="about-text">
+      <h2>Freshness Made with Love</h2>
+      <p>At Elamathi Organic Juice, we believe every sip should bring a little freshness to your day. We prepare delicious homemade juices with care, bringing together fruity flavours and refreshing goodness. From your everyday favourites to special blends, we're here to make your juice moments more enjoyable.</p>
+      <div class="chips">
+        <span class="chip">&#10003; Zero Preservatives</span>
+        <span class="chip">&#9673; Urapakkam, Chennai</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMOTIONAL BANNER ============ -->
+<section class="container" id="offers" style="padding-top: 48px;">
+  <div class="promo">
+    <div class="promo-text">
+      <span class="pill" style="width:max-content;">Combo Savings</span>
+      <h2>Your Favourite Juice Combos Are Here!</h2>
+      <div class="combo-row">
+        <div class="combo"><small>Any 2 Classic Juices</small><strong>&#8377;120</strong></div>
+        <div class="combo"><small>Any 3 Classic Juices</small><strong>&#8377;170</strong></div>
+        <div class="combo"><small>Any 2 Milkshakes</small><strong>&#8377;150</strong></div>
+      </div>
+      <div><a href="#menu" class="btn btn-orange btn-sm">Explore Combos &rarr;</a></div>
+    </div>
+    <div class="promo-media photo">Three fresh 300 ml juice bottles combo pack</div>
+  </div>
+</section>
+
+<!-- ============ PAYMENT: FREE AUDIT ₹1 ============ -->
+<section class="container" id="payment" style="padding-top: 48px;">
+  <div class="audit">
+    <div class="audit-text">
+      <span class="pill" style="width:max-content;">Free Audit</span>
+      <h2>Get Your Free Audit for &#8377;1</h2>
+      <p>Pay &#8377;1 to unlock your free audit. Enter your details below, then complete the secure payment.</p>
+      <div class="price-tag">&#8377;1</div>
+      <div>
+        <a href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener" class="btn btn-orange">Get Free Audit for &#8377;1 &rarr;</a>
+      </div>
+    </div>
+
+    <form class="audit-form" id="leadForm" novalidate onsubmit="submitLead(event)">
+      <h3>Your details</h3>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name">
+        <small class="field-error" id="nameErr"></small>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+        <small class="field-error" id="emailErr"></small>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel">
+        <small class="field-error" id="phoneErr"></small>
+      </div>
+      <button type="submit" class="btn btn-green" id="submitBtn">Submit</button>
+      <div class="form-msg" id="formMsg"></div>
+      <a href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener" class="btn btn-orange pay-link" id="payLink">Continue to Payment &rarr;</a>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CUSTOMER REVIEWS ============ -->
+<section class="container" style="padding-top: 48px;">
+  <div class="sec-head">
+    <div>
+      <h2>Freshness That Brings Smiles</h2>
+      <p>Editable sample review cards &mdash; replace with verified customer feedback.</p>
+    </div>
+  </div>
+  <div class="reviews">
+    <div class="card review">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>&ldquo;Sample review: The watermelon and orange 300 ml bottles arrived chilled and tasted like freshly cut fruit.&rdquo;</blockquote>
+      <div class="review-foot"><strong>Customer Name 1</strong><span>Sample (Editable)</span></div>
+    </div>
+    <div class="card review">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>&ldquo;Sample review: Ordering the classic juice combo on mobile was super quick, and the badam milkshake is a family favourite.&rdquo;</blockquote>
+      <div class="review-foot"><strong>Customer Name 2</strong><span>Sample (Editable)</span></div>
+    </div>
+    <div class="card review">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>&ldquo;Sample review: Love having a homemade juice spot right here in Urapakkam with clean packaging and great taste.&rdquo;</blockquote>
+      <div class="review-foot"><strong>Customer Name 3</strong><span>Sample (Editable)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="container" style="padding-top: 48px;">
+  <div class="sec-head" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;">
+    <h2>Frequently Asked Questions</h2>
+    <p>Everything you need to know about our homemade juices and delivery.</p>
+  </div>
+  <div class="faq">
+    <div class="faq-item open">
+      <button class="faq-q" onclick="toggleFaq(this)">Are the juices freshly prepared? <span class="arrow">&#8963;</span></button>
+      <div class="faq-a">Yes! Every bottle is freshly prepared to order using handpicked fruits with homemade care and no artificial preservatives.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do you offer home delivery? <span class="arrow">&#8964;</span></button>
+      <div class="faq-a">Yes, we deliver within our service area. Check the checkout page for delivery options.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What is the bottle size? <span class="arrow">&#8964;</span></button>
+      <div class="faq-a">Our bottles are 300 ml.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How can I place an order? <span class="arrow">&#8964;</span></button>
+      <div class="faq-a">Add juices to your cart from the menu, then proceed to checkout.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What payment methods are available? <span class="arrow">&#8964;</span></button>
+      <div class="faq-a">UPI, QR code, debit/credit cards and cash on delivery (in supported zones).</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Can I customise my juice? <span class="arrow">&#8964;</span></button>
+      <div class="faq-a">Yes. Add notes such as "no added sugar" in the delivery instructions at checkout.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Where is Elamathi Organic Juice located? <span class="arrow">&#8964;</span></button>
+      <div class="faq-a">We are based in Urapakkam, Chennai &ndash; 603210.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div class="footer-logo">&#127807;</div>
+        <span>Elamathi Organic Juice</span>
+      </div>
+      <p style="font-size:14px;">Pure Juice. Pure Life.</p>
+      <p style="font-size:12px; font-weight:500; letter-spacing:.25px; margin-top:8px; opacity:.9;">Drink Healthy. Live Happy. Stay Fresh.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#menu">Complete Juice Menu</a></li>
+        <li><a href="#">Shopping Cart</a></li>
+        <li><a href="#">Checkout</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Menu Categories</h4>
+      <ul>
+        <li><a href="#menu">Classic Juices</a></li>
+        <li><a href="#menu">Healthy Juices</a></li>
+        <li><a href="#menu">Special Juices</a></li>
+        <li><a href="#menu">Milkshakes</a></li>
+        <li><a href="#menu">Juice Combos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact &amp; Location</h4>
+      <ul>
+        <li>Urapakkam, Chennai &ndash; 603210</li>
+        <li>Phone / WhatsApp: <u>9994665450</u></li>
+        <li>Instagram: <u>@organic_juice1809</u></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Elamathi Organic Juice. All rights reserved.</span>
+    <nav>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Refund / Cancellation Policy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // ---- Cart badge and quantity controls ----
+  let cartCount = 3;
+  function addToCart() {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+  }
+  function changeQty(btn, delta) {
+    const span = btn.parentElement.querySelector('span');
+    let q = parseInt(span.textContent, 10) + delta;
+    if (q < 1) q = 1;
+    span.textContent = q;
+  }
+
+  // ---- FAQ accordion ----
+  function toggleFaq(btn) {
+    btn.parentElement.classList.toggle('open');
+  }
+
+  // ---- Lead form -> Google Sheets via Apps Script ----
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUBWWZ1xz4FVGLTPfpGhoLVAlUJkPtehS7nrnpERmOcNWzg15wniEFF8a0m1fk1YCV7w/exec";
+
+  function resetButton() {
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = false;
+    btn.textContent = 'Submit';
+  }
+
+  function showSuccess() {
+    const msg = document.getElementById('formMsg');
+    msg.className = 'form-msg ok';
+    msg.textContent = 'Thanks! Your details are saved. Continue to complete the \u20B91 payment.';
+    document.getElementById('payLink').classList.add('show');
+    resetButton();
+  }
+
+  function showError(text) {
+    const msg = document.getElementById('formMsg');
+    msg.className = 'form-msg err';
+    msg.textContent = text || 'Something went wrong. Please check your connection and try again.';
+    resetButton();
+  }
+
+  // Show or hide the message under one field
+  function setFieldError(id, text) {
+    const input = document.getElementById(id);
+    const err = document.getElementById(id + 'Err');
+    input.classList.toggle('invalid', !!text);
+    err.textContent = text || '';
+    err.classList.toggle('show', !!text);
+    return !text;
+  }
+
+  // Accept 10-digit Indian mobile numbers, with or without +91, spaces or dashes
+  function normalizePhone(raw) {
+    let digits = raw.replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+    return digits;
+  }
+
+  function validateForm(name, email, phone) {
+    let ok = true;
+    ok = setFieldError('name', name ? '' : 'Please enter your name.') && ok;
+    ok = setFieldError('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Please enter a valid email address.') && ok;
+    ok = setFieldError('phone', /^[6-9]\d{9}$/.test(phone) ? '' : 'Please enter a valid 10-digit mobile number.') && ok;
+    return ok;
+  }
+
+  function submitLead(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = normalizePhone(document.getElementById('phone').value);
+
+    document.getElementById('formMsg').className = 'form-msg';
+    if (!validateForm(name, email, phone)) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    // Never leave the button stuck if the request hangs
+    const timer = setTimeout(() => showError('This is taking too long. Please try again.'), 15000);
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => { clearTimeout(timer); showSuccess(); })
+      .catch((err) => {
+        // fetch was blocked. Send the same GET as an image request, which
+        // browsers allow more often. The script still receives the data.
+        console.warn('fetch blocked, using image fallback:', err);
+        const img = new Image();
+        img.onload = img.onerror = () => { clearTimeout(timer); showSuccess(); };
+        img.src = url;
+        // If neither event fires, the 15-second timer shows the error message.
+      });
+  }
+</script>
+
+</body>
+</html>
